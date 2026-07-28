@@ -1,0 +1,14 @@
+{
+	"user": "joaopauloarj",
+	"repo": "PlayerBar",
+	"tag": "1.0.0",
+	"preset": "openmp",
+	"entry": "test.pwn",
+	"output": "gamemodes/test.amx",
+	"dependencies": [
+	],
+	"contributors": [
+        "joaopauloarj"
+    ],
+    "license": "MIT"
+}

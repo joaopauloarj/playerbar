@@ -1,0 +1,67 @@
+#
+# Build Artifacts
+#
+
+# Compiled Pawn files
+*.amx
+*.asm
+*.lst
+*.pdb
+
+# sampctl
+pawn.lock
+dependencies/
+sampctl_build_file.inc
+
+#
+# Development
+#
+
+.vscode/
+.editorconfig
+*.sublime-workspace
+
+#
+# Server Files
+#
+
+# Server configuration
+# Keep samp.json under version control.
+# Configure the RCON password using the SAMP_RCON_PASSWORD
+# environment variable instead of committing it.
+server.cfg
+
+# Server binaries
+*.exe
+*.dll
+*.so
+announce
+samp03svr
+samp-npc
+
+# Plugins
+plugins/
+
+# Components
+components/
+qawno/
+
+#
+# Logs
+#
+
+logs/
+log.txt
+server_log.txt
+crashinfo.txt
+
+#
+# Runtime Data
+#
+
+# Ban lists
+samp.ban
+bans.json
+
+# Generated configuration
+config.json
