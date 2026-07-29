@@ -88,7 +88,7 @@ public OnPlayerDisconnect(playerid, reason)
 
 # API Reference
 
-### `PlayerBar:PlayerBar_Create(...)`
+#### `PlayerBar:PlayerBar_Create(...)`
 
 Create a progress bar for the playerid.
 
@@ -112,7 +112,7 @@ Returns:
 
 ---
 
-### `PlayerBar_Destroy(...)`
+#### `PlayerBar_Destroy(...)`
 
 Destroy a player bar.
 
@@ -127,7 +127,7 @@ Returns:
 
 ---
 
-### `PlayerBar_DestroyAll(...)`
+#### `PlayerBar_DestroyAll(...)`
 
 Destroys every bar belonging to a player.
 
@@ -142,7 +142,7 @@ Returns:
 
 ---
 
-### `PlayerBar_Show(...)`
+#### `PlayerBar_Show(...)`
 
 Show bar to a player.
 
@@ -157,7 +157,7 @@ Returns:
 
 ---
 
-### `PlayerBar_Hide(...)`
+#### `PlayerBar_Hide(...)`
 
 Hide bar to a player.
 
@@ -172,7 +172,7 @@ Returns:
 
 ---
 
-### `PlayerBar_SetPos(...)`
+#### `PlayerBar_SetPos(...)`
 
 Sets the position of a player bar.
 
@@ -192,7 +192,7 @@ Returns:
 
 ---
 
-### `PlayerBar_GetPos(...)`
+#### `PlayerBar_GetPos(...)`
 
 Gets the position of the player's bar.
 
@@ -217,7 +217,7 @@ Returns:
 
 ---
 
-### `PlayerBar_SetSize(...)`
+#### `PlayerBar_SetSize(...)`
 
 Sets the size of a player bar.
 
@@ -237,7 +237,7 @@ Returns:
 
 ---
 
-### `PlayerBar_GetSize(...)`
+#### `PlayerBar_GetSize(...)`
 
 Gets the size of a player bar.
 
@@ -262,7 +262,7 @@ Returns:
 
 ---
 
-### `PlayerBar_SetDirection(...)`
+#### `PlayerBar_SetDirection(...)`
 
 Sets the fill direction of a player bar.
 
@@ -288,7 +288,7 @@ Available directions:
 
 ---
 
-### `E_DIRECTION:PlayerBar_GetDirection(...)`
+#### `E_DIRECTION:PlayerBar_GetDirection(...)`
 
 Gets the fill direction of a player bar.
 
@@ -306,7 +306,7 @@ Returns:
 
 ---
 
-### `PlayerBar_SetValue(...)`
+#### `PlayerBar_SetValue(...)`
 
 Sets the fill value of a player bar.
 
@@ -325,7 +325,7 @@ Returns:
 
 ---
 
-### `Float:PlayerBar_GetValue(...)`
+#### `Float:PlayerBar_GetValue(...)`
 
 Gets the fill value of a player bar.
 
@@ -343,7 +343,7 @@ Returns:
 
 ---
 
-### `PlayerBar_SetMaxValue(...)`
+#### `PlayerBar_SetMaxValue(...)`
 
 Sets the maximum value of a player bar.
 
@@ -362,7 +362,7 @@ Returns:
 
 ---
 
-### `Float:PlayerBar_GetMaxValue(...)`
+#### `Float:PlayerBar_GetMaxValue(...)`
 
 Gets the maximum value of a player bar.
 
@@ -380,7 +380,7 @@ Returns:
 
 ---
 
-### `PlayerBar_SetColour(...)`
+#### `PlayerBar_SetColour(...)`
 
 Sets the fill colour of a player bar.
 
@@ -399,7 +399,7 @@ Returns:
 
 ---
 
-### `PlayerBar_GetColour(...)`
+#### `PlayerBar_GetColour(...)`
 
 Gets the fill colour of a player bar.
 
@@ -417,7 +417,44 @@ Returns:
 
 ---
 
-### `bool:PlayerBar_IsVisible(...)`
+#### `PlayerBar_SetBackgroundColour(...)`
+
+Sets the background colour of a player bar.
+
+```pawn
+PlayerBar_SetBackgroundColour(
+    playerid,
+    PlayerBar:barid,
+    newcolour
+);
+```
+
+Returns:
+
+- `1` on success.
+- `0` on failure.
+
+---
+
+#### `PlayerBar_GetBackgroundColour(...)`
+
+Gets the background colour of a player bar.
+
+```pawn
+PlayerBar_GetBackgroundColour(
+    playerid,
+    PlayerBar:barid
+);
+```
+
+Returns:
+
+- The current background colour on success.
+- `INVALID_PLAYER_BAR_COLOUR` on failure.
+
+---
+
+#### `bool:PlayerBar_IsVisible(...)`
 
 Checks whether a player bar is currently visible.
 
@@ -435,7 +472,7 @@ Returns:
 
 ---
 
-### `bool:PlayerBar_IsValid(...)`
+#### `bool:PlayerBar_IsValid(...)`
 
 Checks whether a player bar handle is valid.
 

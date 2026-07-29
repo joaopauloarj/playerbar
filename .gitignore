@@ -2,6 +2,10 @@
 # Build Artifacts
 #
 
+gamemodes/
+models/
+scriptfiles/
+
 # Compiled Pawn files
 *.amx
 *.asm

@@ -45,6 +45,7 @@ enum E_BAR_DATA {
 	Float:bar_height,
 	E_DIRECTION:bar_direction,
 	bar_colour,
+	back_colour,
 	Float:bar_value,
 	Float:bar_max,
 	bool:bar_visible
@@ -89,7 +90,7 @@ forward PlayerBar_GetSize(playerid, PlayerBar:barid, &Float:width, &Float:height
 forward PlayerBar_SetDirection(playerid, PlayerBar:barid, E_DIRECTION:direction);
 forward E_DIRECTION:PlayerBar_GetDirection(playerid, PlayerBar:barid);
 
-forward Float:PlayerBar_SetValue(playerid, PlayerBar:barid, Float:value);
+forward PlayerBar_SetValue(playerid, PlayerBar:barid, Float:value);
 forward Float:PlayerBar_GetValue(playerid, PlayerBar:barid);
 
 forward PlayerBar_SetMaxValue(playerid, PlayerBar:barid, Float:maxvalue);
@@ -97,6 +98,9 @@ forward Float:PlayerBar_GetMaxValue(playerid, PlayerBar:barid);
 
 forward PlayerBar_SetColour(playerid, PlayerBar:barid, newcolour);
 forward PlayerBar_GetColour(playerid, PlayerBar:barid);
+
+forward PlayerBar_SetBackgroundColour(playerid, PlayerBar:barid, newcolour);
+forward PlayerBar_GetBackgroundColour(playerid, PlayerBar:barid);
 
 forward bool:PlayerBar_IsVisible(playerid, PlayerBar:barid);
 forward bool:PlayerBar_IsValid(playerid, PlayerBar:barid);
@@ -121,6 +125,7 @@ stock PlayerBar:PlayerBar_Create(playerid, Float:x, Float:y, Float:width=50.0, F
 	_BarData[playerid][_:barid][bar_height] 	= height;
 	_BarData[playerid][_:barid][bar_direction] 	= direction;
 	_BarData[playerid][_:barid][bar_colour] 	= colour;
+	_BarData[playerid][_:barid][back_colour] 	= (colour & 0xFFFFFF00) | 0x80;
 	_BarData[playerid][_:barid][bar_value] 		= 0.0;
 	_BarData[playerid][_:barid][bar_max] 		= maxvalue;
 	_BarData[playerid][_:barid][bar_visible] 	= true;
@@ -131,7 +136,7 @@ stock PlayerBar:PlayerBar_Create(playerid, Float:x, Float:y, Float:width=50.0, F
 
 	_TextDraw[playerid][_:barid][background] = CreatePlayerTextDraw(playerid, (x), (y), "_");
 	PlayerTextDrawUseBox(playerid, _TextDraw[playerid][_:barid][background], true);
-	PlayerTextDrawBoxColour(playerid, _TextDraw[playerid][_:barid][background], 0xFFFFFF4D);
+	PlayerTextDrawBoxColour(playerid, _TextDraw[playerid][_:barid][background], _BarData[playerid][_:barid][back_colour]);
 
 	_TextDraw[playerid][_:barid][fill] = CreatePlayerTextDraw(playerid, (x), (y), "_");
 	PlayerTextDrawUseBox(playerid, _TextDraw[playerid][_:barid][fill], true);
@@ -295,6 +300,21 @@ stock PlayerBar_GetColour(playerid, PlayerBar:barid) {
 	return _BarData[playerid][_:barid][bar_colour];
 }
 
+stock PlayerBar_SetBackgroundColour(playerid, PlayerBar:barid, newcolour) {
+	if(!PlayerBar_IsValid(playerid, barid)) return 0;
+
+	_BarData[playerid][_:barid][back_colour] = (newcolour & 0xFFFFFF00) | 0x80;
+
+	_RenderBar(playerid, barid);
+	return 1;
+}
+
+stock PlayerBar_GetBackgroundColour(playerid, PlayerBar:barid) {
+	if(!PlayerBar_IsValid(playerid, barid)) return INVALID_PLAYER_BAR_COLOUR;
+
+	return _BarData[playerid][_:barid][back_colour];
+}
+
 stock bool:PlayerBar_IsVisible(playerid, PlayerBar:barid) {
 	if(!PlayerBar_IsValid(playerid, barid)) return false;
 
@@ -328,14 +348,15 @@ stock _RenderBar(playerid, PlayerBar:barid) {
 	new E_DIRECTION:direction = _BarData[playerid][_:barid][bar_direction];
 
 	PlayerTextDrawBoxColour(playerid, _TextDraw[playerid][_:barid][fill], _BarData[playerid][_:barid][bar_colour]);
+	PlayerTextDrawBoxColour(playerid, _TextDraw[playerid][_:barid][background], _BarData[playerid][_:barid][back_colour]);
 
 	switch(direction) {
 		case DIRECTION_RIGHT: {
 			PlayerTextDrawSetPos(playerid, Border, (x - 1.0), (y - 1.0));
-			PlayerTextDrawTextSize(playerid, Border, ((x + width) - 1.0), 0.0);
-			PlayerTextDrawLetterSize(playerid, Border, 0.0, _CalcHeight(height + 2.0));
+			PlayerTextDrawTextSize(playerid, Border, ((x + width) - 2.0), 0.0);
+			PlayerTextDrawLetterSize(playerid, Border, 0.0, _CalcHeight(height + 1.5));
 			
-			PlayerTextDrawTextSize(playerid, Background, ((x + width) - 2.0), 0.0);
+			PlayerTextDrawTextSize(playerid, Background, ((x + width) - 2.5), 0.0);
 			PlayerTextDrawLetterSize(playerid, Background, 0.0, _CalcHeight(height));
 
 			PlayerTextDrawTextSize(playerid, Fill, _CalcFillSize(width, maxval, value, DIRECTION_RIGHT, x), 0.0);
@@ -343,10 +364,10 @@ stock _RenderBar(playerid, PlayerBar:barid) {
 		}
 		case DIRECTION_LEFT: {
 			PlayerTextDrawSetPos(playerid, Border, (x + 1.0), (y - 1.0));
-			PlayerTextDrawTextSize(playerid, Border, ((x - width) - 4.5), 0.0);
-			PlayerTextDrawLetterSize(playerid, Border, 0.0, _CalcHeight(height + 2.0));
+			PlayerTextDrawTextSize(playerid, Border, ((x - width) - 3.9), 0.0);
+			PlayerTextDrawLetterSize(playerid, Border, 0.0, _CalcHeight(height + 1.5));
 			
-			PlayerTextDrawTextSize(playerid, Background, ((x - width) - 3.5), 0.0);
+			PlayerTextDrawTextSize(playerid, Background, ((x - width) - 2.9), 0.0);
 			PlayerTextDrawLetterSize(playerid, Background, 0.0, _CalcHeight(height));
 
 			PlayerTextDrawTextSize(playerid, Fill, _CalcFillSize(width, maxval, value, DIRECTION_LEFT, x), 0.0);
@@ -354,22 +375,22 @@ stock _RenderBar(playerid, PlayerBar:barid) {
 		}
 		case DIRECTION_UP: {
 			PlayerTextDrawSetPos(playerid, Border, (x - 1.0), (y + 1.0));
-			PlayerTextDrawTextSize(playerid, Border, ((x + height) + 1.0), 0.0);
-			PlayerTextDrawLetterSize(playerid, Border, 0.0, _CalcHeight(-(width) - 5.5));
+			PlayerTextDrawTextSize(playerid, Border, ((x + height) + 0.8), 0.0);
+			PlayerTextDrawLetterSize(playerid, Border, 0.0, _CalcHeight(-(width) - 4.5));
 			
 			PlayerTextDrawTextSize(playerid, Background, ((x + height)), 0.0);
-			PlayerTextDrawLetterSize(playerid, Background, 0.0, _CalcHeight(-(width) - 3.5));
+			PlayerTextDrawLetterSize(playerid, Background, 0.0, _CalcHeight(-(width) - 3.0));
 
 			PlayerTextDrawTextSize(playerid, Fill, ((x + height)), 0.0);
 			PlayerTextDrawLetterSize(playerid, Fill, 0.0, _CalcFillSize(width, maxval, value, DIRECTION_UP));
 		}
 		case DIRECTION_DOWN: {
-			PlayerTextDrawSetPos(playerid, Border, (x - 1.0), (y - 1.3));
-			PlayerTextDrawTextSize(playerid, Border, ((x + height) + 1.0), 0.0);
-			PlayerTextDrawLetterSize(playerid, Border, 0.0, _CalcHeight((width + 0.3)));
+			PlayerTextDrawSetPos(playerid, Border, (x - 1.0), (y - 1.0));
+			PlayerTextDrawTextSize(playerid, Border, ((x + height) + 0.8), 0.0);
+			PlayerTextDrawLetterSize(playerid, Border, 0.0, _CalcHeight((width - 1.0)));
 			
 			PlayerTextDrawTextSize(playerid, Background, ((x + height)), 0.0);
-			PlayerTextDrawLetterSize(playerid, Background, 0.0, _CalcHeight((width - 2.0)));
+			PlayerTextDrawLetterSize(playerid, Background, 0.0, _CalcHeight((width - 2.5)));
 
 			PlayerTextDrawTextSize(playerid, Fill, ((x + height)), 0.0);
 			PlayerTextDrawLetterSize(playerid, Fill, 0.0, _CalcFillSize(width, maxval, value, DIRECTION_DOWN));
@@ -385,16 +406,16 @@ stock Float:_CalcFillSize(Float:size, Float:max, Float:value, E_DIRECTION:direct
 
 	switch(direction) {
 		case DIRECTION_RIGHT: {
-			return (x + (size * percent)) - 2.0;
+			return (x + (size * percent)) - 2.5;
 		}
 		case DIRECTION_LEFT: {
-			return (x - (size * percent)) - 3.5;
+			return (x - (size * percent)) - 2.9;
 		}
 		case DIRECTION_UP: {
-			return _CalcHeight(-((size * percent) + 3.5));
+			return _CalcHeight(-((size * percent) + 3.0));
 		}
 		case DIRECTION_DOWN: {
-			return _CalcHeight((size * percent) - 2.0);
+			return _CalcHeight((size * percent) - 2.5);
 		}
 		default: return 0.0;
 	}
