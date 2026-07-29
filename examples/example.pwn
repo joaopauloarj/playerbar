@@ -1,119 +1,49 @@
 #include <open.mp>
+#include <sscanf2>
 #include <PlayerBar>
 #include <Pawn.CMD>
-#include <sscanf2>
 
-new PlayerBar:gHealthBar[MAX_PLAYERS];
+new PlayerBar:gHealthBar[MAX_PLAYERS][4];
+new timer[MAX_PLAYERS];
+new Float:val[MAX_PLAYERS];
 
-main()
-{
+main() {
     print("PlayerBar example loaded.");
 }
 
-public OnPlayerConnect(playerid)
-{
-    gHealthBar[playerid] = PlayerBar_Create(
-        playerid,
-        320.0,
-        220.0,
-        100.0,
-        2.0,
-        DIRECTION_RIGHT,
-        0xFF0000FF
-    );
+public OnPlayerConnect(playerid) {
+    gHealthBar[playerid][0] = PlayerBar_Create(playerid, 320.0, 218.0, 30.0, 1.25, DIRECTION_UP, 0xFF0000FF);
+    gHealthBar[playerid][1] = PlayerBar_Create(playerid, 326.0, 220.0, 30.0, 1.25, DIRECTION_RIGHT, 0x00FF00FF);
+    gHealthBar[playerid][2] = PlayerBar_Create(playerid, 317.5, 220.0, 30.0, 1.25, DIRECTION_LEFT, 0xFFFF00FF);
+    gHealthBar[playerid][3] = PlayerBar_Create(playerid, 320.0, 227.5, 30.0, 1.25, DIRECTION_DOWN, 0xFF00FFFF);
 
-    PlayerBar_SetValue(playerid, gHealthBar[playerid], 100.0);
+    PlayerBar_SetValue(playerid, gHealthBar[playerid][0], 100.0);
+    PlayerBar_SetValue(playerid, gHealthBar[playerid][1], 100.0);
+    PlayerBar_SetValue(playerid, gHealthBar[playerid][2], 100.0);
+    PlayerBar_SetValue(playerid, gHealthBar[playerid][3], 100.0);
 
     SendClientMessage(playerid, -1, "PlayerBar example loaded.");
     SendClientMessage(playerid, -1, "Use /barhelp for available commands.");
-
+    timer[playerid] = SetTimerEx("UpdateBar", 50, true, "i", playerid);
     return 1;
 }
 
-public OnPlayerDisconnect(playerid, reason)
-{
-    PlayerBar_Destroy(playerid, gHealthBar[playerid]);
+public OnPlayerDisconnect(playerid, reason) {
+    PlayerBar_Destroy(playerid, gHealthBar[playerid][0]);
+    PlayerBar_Destroy(playerid, gHealthBar[playerid][1]);
+    PlayerBar_Destroy(playerid, gHealthBar[playerid][2]);
+    PlayerBar_Destroy(playerid, gHealthBar[playerid][3]);
+    KillTimer(timer[playerid]);
     return 1;
 }
 
-CMD:barhelp(playerid, params[])
-{
-    SendClientMessage(playerid, -1, "==== PlayerBar Example ====");
-    SendClientMessage(playerid, -1, "/value [0-100]");
-    SendClientMessage(playerid, -1, "/maxvalue [number]");
-    SendClientMessage(playerid, -1, "/colour [RRGGBBAA]");
-    SendClientMessage(playerid, -1, "/direction [up/down/left/right]");
-    SendClientMessage(playerid, -1, "/show");
-    SendClientMessage(playerid, -1, "/hide");
-    return 1;
-}
-
-CMD:value(playerid, params[])
-{
-    new Float:value;
-
-    if(sscanf(params, "f", value))
-        return SendClientMessage(playerid, -1, "Usage: /value <0-100>");
-
-    PlayerBar_SetValue(playerid, gHealthBar[playerid], value);
-    return 1;
-}
-
-CMD:maxvalue(playerid, params[])
-{
-    new Float:maxvalue;
-
-    if(sscanf(params, "f", maxvalue))
-        return SendClientMessage(playerid, -1, "Usage: /maxvalue <value>");
-
-    PlayerBar_SetMaxValue(playerid, gHealthBar[playerid], maxvalue);
-    return 1;
-}
-
-CMD:colour(playerid, params[])
-{
-    new colour;
-
-    if(sscanf(params, "h", colour))
-        return SendClientMessage(playerid, -1, "Usage: /colour <RRGGBBAA>");
-
-    PlayerBar_SetColour(playerid, gHealthBar[playerid], colour);
-    return 1;
-}
-
-CMD:direction(playerid, params[])
-{
-    new dir[16];
-
-    if(sscanf(params, "s[16]", dir))
-        return SendClientMessage(playerid, -1, "Usage: /direction <up/down/left/right>");
-
-    if(!strcmp(dir, "up", true))
-        PlayerBar_SetDirection(playerid, gHealthBar[playerid], DIRECTION_UP);
-
-    else if(!strcmp(dir, "down", true))
-        PlayerBar_SetDirection(playerid, gHealthBar[playerid], DIRECTION_DOWN);
-
-    else if(!strcmp(dir, "left", true))
-        PlayerBar_SetDirection(playerid, gHealthBar[playerid], DIRECTION_LEFT);
-
-    else if(!strcmp(dir, "right", true))
-        PlayerBar_SetDirection(playerid, gHealthBar[playerid], DIRECTION_RIGHT);
-
-    else
-        return SendClientMessage(playerid, -1, "Directions: up, down, left or right.");
-
-    return 1;
-}
-
-CMD:show(playerid, params[])
-{
-    PlayerBar_Show(playerid, gHealthBar[playerid]);
-    return 1;
-}
-
-CMD:hide(playerid, params[])
-{
-    PlayerBar_Hide(playerid, gHealthBar[playerid]);
+forward UpdateBar(playerid);
+public UpdateBar(playerid) {
+    val[playerid]--;
+    if(val[playerid] < 0.0) val[playerid] = 100.0;
+    PlayerBar_SetValue(playerid, gHealthBar[playerid][0], val[playerid]);
+    PlayerBar_SetValue(playerid, gHealthBar[playerid][1], val[playerid]);
+    PlayerBar_SetValue(playerid, gHealthBar[playerid][2], val[playerid]);
+    PlayerBar_SetValue(playerid, gHealthBar[playerid][3], val[playerid]);
     return 1;
 }

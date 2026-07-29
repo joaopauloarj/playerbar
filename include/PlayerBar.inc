@@ -356,14 +356,14 @@ stock _RenderBar(playerid, PlayerBar:barid) {
 			PlayerTextDrawTextSize(playerid, Border, ((x + width) - 2.0), 0.0);
 			PlayerTextDrawLetterSize(playerid, Border, 0.0, _CalcHeight(height + 1.5));
 			
-			PlayerTextDrawTextSize(playerid, Background, ((x + width) - 2.5), 0.0);
+			PlayerTextDrawTextSize(playerid, Background, ((x + width) - 2.8), 0.0);
 			PlayerTextDrawLetterSize(playerid, Background, 0.0, _CalcHeight(height));
 
 			PlayerTextDrawTextSize(playerid, Fill, _CalcFillSize(width, maxval, value, DIRECTION_RIGHT, x), 0.0);
 			PlayerTextDrawLetterSize(playerid, Fill, 0.0, _CalcHeight(height));
 		}
 		case DIRECTION_LEFT: {
-			PlayerTextDrawSetPos(playerid, Border, (x + 1.0), (y - 1.0));
+			PlayerTextDrawSetPos(playerid, Border, (x + 0.8), (y - 1.0));
 			PlayerTextDrawTextSize(playerid, Border, ((x - width) - 3.9), 0.0);
 			PlayerTextDrawLetterSize(playerid, Border, 0.0, _CalcHeight(height + 1.5));
 			

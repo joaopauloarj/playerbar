@@ -10,6 +10,11 @@ A lightweight, fast and fully directional progress bar include for [open.mp](htt
 PlayerBar provides customizable per-player textdraw progress bars with support for all four fill directions (up, down, left and right), featuring an API inspired by Progress2.
 
 ---
+## Example
+
+<p align="center">
+  <img src="./gifs/all-bars.gif" alt="Coding GIF" width="500">
+</p>
 
 ## Features
 
