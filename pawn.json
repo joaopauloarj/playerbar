@@ -1,11 +1,7 @@
 {
 	"user": "joaopauloarj",
 	"repo": "PlayerBar",
-<<<<<<< HEAD
 	"tag": "1.2.0",
-=======
-	"tag": "1.1.1",
->>>>>>> 0f8ff711b4de9dc789fb638976fe8f54060b9f6f
 	"preset": "openmp",
 	"entry": "test.pwn",
 	"output": "gamemodes/test.amx",
