@@ -35,7 +35,7 @@
 
 #define INVALID_PLAYER_BAR_ID			(PlayerBar:-1)
 #define INVALID_PLAYER_BAR_VALUE 		(Float:0xFFFFFFFF)
-#define INVALID_PLAYER_BAR_COLOUR 		(0x00000000)
+#define INVALID_PLAYER_BAR_COLOUR 		(-1)
 #define INVALID_PLAYER_BAR_DIRECTION	(E_DIRECTION:-1)
 
 enum E_DIRECTION {
@@ -135,7 +135,7 @@ stock PlayerBar:PlayerBar_Create(playerid, Float:x, Float:y, Float:width=50.0, F
 	_BarData[playerid][_:barid][bar_height] 	= height;
 	_BarData[playerid][_:barid][bar_direction] 	= direction;
 	_BarData[playerid][_:barid][bar_colour] 	= colour;
-	_BarData[playerid][_:barid][back_colour] 	= (colour & 0xFFFFFF00) | 0x80;
+	_BarData[playerid][_:barid][back_colour] 	= INVALID_PLAYER_BAR_COLOUR;
 	_BarData[playerid][_:barid][bar_value] 		= 0.0;
 	_BarData[playerid][_:barid][bar_max] 		= maxvalue;
 	_BarData[playerid][_:barid][bar_visible] 	= true;
@@ -355,9 +355,12 @@ stock _RenderBar(playerid, PlayerBar:barid) {
 	new Float:maxval 			= _BarData[playerid][_:barid][bar_max];
 	new Float:value 			= _BarData[playerid][_:barid][bar_value];
 	new E_DIRECTION:direction 	= _BarData[playerid][_:barid][bar_direction];
+	new backColour 				= _BarData[playerid][_:barid][back_colour];
+	new barColour 				= _BarData[playerid][_:barid][bar_colour];
 
-	PlayerTextDrawSetBoxColour(playerid, _TextDraw[playerid][_:barid][fill], _BarData[playerid][_:barid][bar_colour]);
-	PlayerTextDrawSetBoxColour(playerid, _TextDraw[playerid][_:barid][background], _BarData[playerid][_:barid][back_colour]);
+	new backgroundColour = (backColour == INVALID_PLAYER_BAR_COLOUR) ? ((barColour & 0xFFFFFF00) | 0x80) : ((backColour & 0xFFFFFF00) | 0x80);
+	PlayerTextDrawSetBoxColour(playerid, _TextDraw[playerid][_:barid][fill], barColour);
+	PlayerTextDrawSetBoxColour(playerid, _TextDraw[playerid][_:barid][background], backgroundColour);
 
 	switch(direction) {
 		case DIRECTION_RIGHT: {
@@ -432,7 +435,7 @@ stock Float:_CalcFillSize(Float:size, Float:max, Float:value, E_DIRECTION:direct
 			return _CalcHeight((size * percent) - 2.5);
 		}
 	}
-	return 0.0
+	return 0.0;
 }
 
 stock PlayerBar:_AddBar(playerid) {

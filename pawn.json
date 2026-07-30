@@ -1,7 +1,7 @@
 {
 	"user": "joaopauloarj",
 	"repo": "PlayerBar",
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"preset": "openmp",
 	"entry": "test.pwn",
 	"output": "gamemodes/test.amx",
