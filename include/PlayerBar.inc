@@ -10,13 +10,23 @@
  * mathematical calculations, implementation and support for all four fill
  * directions were independently designed and developed for this project.
  *
- * Designed exclusively for open.mp.
+ * Designed for open.mp, with compatibility for legacy SA-MP.
  */
 
 #if defined __PLAYERBAR_INCLUDED
 	#endinput
 #endif
 #define __PLAYERBAR_INCLUDED
+
+
+
+// SUPPORT FOR THE LEGACY SA-MP
+#if !defined _INC_open_mp
+	#define PlayerTextDrawSetBoxColour 		PlayerTextDrawBoxColor
+	#define INVALID_PLAYER_TEXT_DRAW 		(PlayerText:0xFFFF)
+#else
+	#define PlayerTextDrawSetBoxColour 		PlayerTextDrawBoxColour
+#endif
 
 
 
@@ -132,15 +142,15 @@ stock PlayerBar:PlayerBar_Create(playerid, Float:x, Float:y, Float:width=50.0, F
 
 	_TextDraw[playerid][_:barid][border] = CreatePlayerTextDraw(playerid, (x), (y), "_");
 	PlayerTextDrawUseBox(playerid, _TextDraw[playerid][_:barid][border], true);
-	PlayerTextDrawBoxColour(playerid, _TextDraw[playerid][_:barid][border], 0x000000FF);
+	PlayerTextDrawSetBoxColour(playerid, _TextDraw[playerid][_:barid][border], 0x000000FF);
 
 	_TextDraw[playerid][_:barid][background] = CreatePlayerTextDraw(playerid, (x), (y), "_");
 	PlayerTextDrawUseBox(playerid, _TextDraw[playerid][_:barid][background], true);
-	PlayerTextDrawBoxColour(playerid, _TextDraw[playerid][_:barid][background], _BarData[playerid][_:barid][back_colour]);
+	PlayerTextDrawSetBoxColour(playerid, _TextDraw[playerid][_:barid][background], _BarData[playerid][_:barid][back_colour]);
 
 	_TextDraw[playerid][_:barid][fill] = CreatePlayerTextDraw(playerid, (x), (y), "_");
 	PlayerTextDrawUseBox(playerid, _TextDraw[playerid][_:barid][fill], true);
-	PlayerTextDrawBoxColour(playerid, _TextDraw[playerid][_:barid][fill], colour);
+	PlayerTextDrawSetBoxColour(playerid, _TextDraw[playerid][_:barid][fill], colour);
 
 	_RenderBar(playerid, barid);
 	return PlayerBar:barid;
@@ -150,13 +160,12 @@ stock PlayerBar_Destroy(playerid, PlayerBar:barid) {
 	if(!PlayerBar_IsValid(playerid, barid)) return 0;
 
 	PlayerTextDrawDestroy(playerid, _TextDraw[playerid][_:barid][border]);
-	_TextDraw[playerid][_:barid][border] = PlayerText:INVALID_PLAYER_TEXT_DRAW;
-
 	PlayerTextDrawDestroy(playerid, _TextDraw[playerid][_:barid][background]);
-	_TextDraw[playerid][_:barid][background] = PlayerText:INVALID_PLAYER_TEXT_DRAW;
-
 	PlayerTextDrawDestroy(playerid, _TextDraw[playerid][_:barid][fill]);
-	_TextDraw[playerid][_:barid][fill] = PlayerText:INVALID_PLAYER_TEXT_DRAW;
+
+	_TextDraw[playerid][_:barid][border] 		= PlayerText:INVALID_PLAYER_TEXT_DRAW;
+	_TextDraw[playerid][_:barid][background] 	= PlayerText:INVALID_PLAYER_TEXT_DRAW;
+	_TextDraw[playerid][_:barid][fill] 			= PlayerText:INVALID_PLAYER_TEXT_DRAW;
 
 	_RemoveBar(playerid, barid);
 	return 1;
@@ -213,7 +222,7 @@ stock PlayerBar_GetPos(playerid, PlayerBar:barid, &Float:x, &Float:y) {
 stock PlayerBar_SetSize(playerid, PlayerBar:barid, Float:width, Float:height) {
 	if(!PlayerBar_IsValid(playerid, barid)) return 0;
 
-	_BarData[playerid][_:barid][bar_width] = width;
+	_BarData[playerid][_:barid][bar_width] 	= width;
 	_BarData[playerid][_:barid][bar_height] = height;
 
 	_RenderBar(playerid, barid);
@@ -223,8 +232,8 @@ stock PlayerBar_SetSize(playerid, PlayerBar:barid, Float:width, Float:height) {
 stock PlayerBar_GetSize(playerid, PlayerBar:barid, &Float:width, &Float:height) {
 	if(!PlayerBar_IsValid(playerid, barid)) return 0;
 
-	width = _BarData[playerid][_:barid][bar_width];
-	height = _BarData[playerid][_:barid][bar_height];
+	width 	= _BarData[playerid][_:barid][bar_width];
+	height 	= _BarData[playerid][_:barid][bar_height];
 	return 1;
 }
 
@@ -335,24 +344,24 @@ stock bool:PlayerBar_IsValid(playerid, PlayerBar:barid) {
 stock _RenderBar(playerid, PlayerBar:barid) {
 	if(!PlayerBar_IsValid(playerid, barid)) return 0;
 
-	new PlayerText:Border = _TextDraw[playerid][_:barid][border];
-	new PlayerText:Background = _TextDraw[playerid][_:barid][background];
-	new PlayerText:Fill = _TextDraw[playerid][_:barid][fill];
+	new PlayerText:Border 		= _TextDraw[playerid][_:barid][border];
+	new PlayerText:Background 	= _TextDraw[playerid][_:barid][background];
+	new PlayerText:Fill 		= _TextDraw[playerid][_:barid][fill];
 	
-	new Float:x = _BarData[playerid][_:barid][bar_x];
-	new Float:y = _BarData[playerid][_:barid][bar_y];
-	new Float:width = _BarData[playerid][_:barid][bar_width];
-	new Float:height = _BarData[playerid][_:barid][bar_height];
-	new Float:maxval = _BarData[playerid][_:barid][bar_max];
-	new Float:value = _BarData[playerid][_:barid][bar_value];
-	new E_DIRECTION:direction = _BarData[playerid][_:barid][bar_direction];
+	new Float:x 				= _BarData[playerid][_:barid][bar_x];
+	new Float:y 				= _BarData[playerid][_:barid][bar_y];
+	new Float:width 			= _BarData[playerid][_:barid][bar_width];
+	new Float:height 			= _BarData[playerid][_:barid][bar_height];
+	new Float:maxval 			= _BarData[playerid][_:barid][bar_max];
+	new Float:value 			= _BarData[playerid][_:barid][bar_value];
+	new E_DIRECTION:direction 	= _BarData[playerid][_:barid][bar_direction];
 
-	PlayerTextDrawBoxColour(playerid, _TextDraw[playerid][_:barid][fill], _BarData[playerid][_:barid][bar_colour]);
-	PlayerTextDrawBoxColour(playerid, _TextDraw[playerid][_:barid][background], _BarData[playerid][_:barid][back_colour]);
+	PlayerTextDrawSetBoxColour(playerid, _TextDraw[playerid][_:barid][fill], _BarData[playerid][_:barid][bar_colour]);
+	PlayerTextDrawSetBoxColour(playerid, _TextDraw[playerid][_:barid][background], _BarData[playerid][_:barid][back_colour]);
 
 	switch(direction) {
 		case DIRECTION_RIGHT: {
-			PlayerTextDrawSetPos(playerid, Border, (x - 1.0), (y - 1.0));
+			PlayerTextDrawSetPosition(playerid, Border, (x - 1.0), (y - 1.0));
 			PlayerTextDrawTextSize(playerid, Border, ((x + width) - 2.0), 0.0);
 			PlayerTextDrawLetterSize(playerid, Border, 0.0, _CalcHeight(height + 1.5));
 			
@@ -363,7 +372,7 @@ stock _RenderBar(playerid, PlayerBar:barid) {
 			PlayerTextDrawLetterSize(playerid, Fill, 0.0, _CalcHeight(height));
 		}
 		case DIRECTION_LEFT: {
-			PlayerTextDrawSetPos(playerid, Border, (x + 0.8), (y - 1.0));
+			PlayerTextDrawSetPosition(playerid, Border, (x + 0.8), (y - 1.0));
 			PlayerTextDrawTextSize(playerid, Border, ((x - width) - 3.9), 0.0);
 			PlayerTextDrawLetterSize(playerid, Border, 0.0, _CalcHeight(height + 1.5));
 			
@@ -374,7 +383,7 @@ stock _RenderBar(playerid, PlayerBar:barid) {
 			PlayerTextDrawLetterSize(playerid, Fill, 0.0, _CalcHeight(height));
 		}
 		case DIRECTION_UP: {
-			PlayerTextDrawSetPos(playerid, Border, (x - 1.0), (y + 1.0));
+			PlayerTextDrawSetPosition(playerid, Border, (x - 1.0), (y + 1.0));
 			PlayerTextDrawTextSize(playerid, Border, ((x + height) + 0.8), 0.0);
 			PlayerTextDrawLetterSize(playerid, Border, 0.0, _CalcHeight(-(width) - 4.5));
 			
@@ -385,7 +394,7 @@ stock _RenderBar(playerid, PlayerBar:barid) {
 			PlayerTextDrawLetterSize(playerid, Fill, 0.0, _CalcFillSize(width, maxval, value, DIRECTION_UP));
 		}
 		case DIRECTION_DOWN: {
-			PlayerTextDrawSetPos(playerid, Border, (x - 1.0), (y - 1.0));
+			PlayerTextDrawSetPosition(playerid, Border, (x - 1.0), (y - 1.0));
 			PlayerTextDrawTextSize(playerid, Border, ((x + height) + 0.8), 0.0);
 			PlayerTextDrawLetterSize(playerid, Border, 0.0, _CalcHeight((width - 1.0)));
 			
@@ -396,6 +405,11 @@ stock _RenderBar(playerid, PlayerBar:barid) {
 			PlayerTextDrawLetterSize(playerid, Fill, 0.0, _CalcFillSize(width, maxval, value, DIRECTION_DOWN));
 		}
 	}
+
+	#if !defined _INC_open_mp
+		PlayerTextDrawUseBox(playerid, Border, true);
+		PlayerTextDrawSetBoxColour(playerid, Border, 0x000000FF);
+	#endif
 
 	if(PlayerBar_IsVisible(playerid, barid)) PlayerBar_Show(playerid, barid);
 	return 1;
@@ -417,8 +431,8 @@ stock Float:_CalcFillSize(Float:size, Float:max, Float:value, E_DIRECTION:direct
 		case DIRECTION_DOWN: {
 			return _CalcHeight((size * percent) - 2.5);
 		}
-		default: return 0.0;
 	}
+	return 0.0
 }
 
 stock PlayerBar:_AddBar(playerid) {
@@ -453,4 +467,15 @@ stock Float:_CalcHeight(Float:height) {
 		* Do not modify unless using a different font.
 	*/
 	return height * 0.137903;
+}
+
+// SUPPORT FOR THE LEGACY SA-MP
+stock PlayerTextDrawSetPosition(playerid, &PlayerText:textid, Float:x, Float:y) {
+#if !defined _INC_open_mp
+	PlayerTextDrawDestroy(playerid, textid);
+	textid = CreatePlayerTextDraw(playerid, x, y, "_");
+	return 1;
+#else
+	return PlayerTextDrawSetPos(playerid, textid, x, y);
+#endif
 }

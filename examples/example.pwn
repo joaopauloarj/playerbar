@@ -23,7 +23,6 @@ public OnPlayerConnect(playerid) {
     PlayerBar_SetValue(playerid, gHealthBar[playerid][3], 100.0);
 
     SendClientMessage(playerid, -1, "PlayerBar example loaded.");
-    SendClientMessage(playerid, -1, "Use /barhelp for available commands.");
     timer[playerid] = SetTimerEx("UpdateBar", 50, true, "i", playerid);
     return 1;
 }
