@@ -4,13 +4,15 @@
 [![Version](https://img.shields.io/github/v/tag/joaopauloarj/PlayerBar)](https://github.com/joaopauloarj/PlayerBar/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![open.mp](https://img.shields.io/badge/open.mp-compatible-00c4ff.svg)](https://open.mp)
+[![SA-MP](https://img.shields.io/badge/SA--MP-0.3.7%20compatible-orange.svg)](https://www.sa-mp.mp/)
 
-A lightweight, fast and fully directional progress bar include for [open.mp](https://open.mp).
+A lightweight, fast, and fully directional progress bar include for [open.mp](https://open.mp) with legacy [SA-MP](https://sa-mp.mp) compatibility.
 
-PlayerBar provides customizable per-player textdraw progress bars with support for all four fill directions (up, down, left and right), featuring an API inspired by Progress2.
+PlayerBar provides customizable per-player textdraw progress bars with support for all four fill directions (up, down, left, and right), through a clean API inspired by Progress2.
 
 ---
-## Example
+
+## Preview
 
 <p align="center">
   <img src="./gifs/all-bars.gif" alt="Coding GIF" width="500">
@@ -19,10 +21,10 @@ PlayerBar provides customizable per-player textdraw progress bars with support f
 ## Features
 
 - Lightweight implementation
-- Compatible with open.mp
+- Compatible with open.mp and legacy SA-MP 0.3.7
 - Four fill directions
 - Per-player bars
-- Simple Progress2-like API
+- Progress2-inspired API
 - Highly customizable
 
 ---
@@ -42,10 +44,12 @@ Then include it:
 ```pawn
 #include <PlayerBar>
 ```
+> **Note**
+> PlayerBar is primarily developed for open.mp, but is also compatible with legacy SA-MP 0.3.7 without requiring any API changes.
 
 ---
 
-## Example
+## Usage Example
 
 ```pawn
 new PlayerBar:gHealthBar[MAX_PLAYERS];
@@ -509,4 +513,4 @@ PlayerBar was developed by **João Paulo (@joaopauloarj)**.
 
 The public API was inspired by **Southclaws' [Progress2](https://github.com/Southclaws/progress2)**.
 
-The implementation, rendering system, mathematical calculations and support for all four fill directions were independently designed and developed for PlayerBar.
+The implementation, rendering system, mathematical calculations, and cross-runtime compatibility were independently designed and developed for PlayerBar.
